@@ -4,6 +4,16 @@ A menu bar app for macOS. It turns Game Mode on while a Sikarugir or CrossOver g
 
 The controller icon is green when Game Mode is forced on. A short "Game Mode ON" notice appears when it switches.
 
+## Supported apps
+
+| App | Status |
+|-----|--------|
+| Sikarugir | Tested with a Steam wrapper |
+| CrossOver | Should work, not tried on a real install |
+| Kegworks or Wineskin wrappers | Should work if laid out like Sikarugir's, not tried |
+
+The app can be in any folder. Other launchers, such as Whisky or Heroic, are not detected.
+
 ## Requirements
 
 - Apple silicon Mac with macOS 26
@@ -34,7 +44,6 @@ A manual choice goes back to Follow Games when your games quit.
 
 - With Steam in a wrapper, Game Mode stays on as long as Steam is open.
 - While forcing a setting, the app sends it again every 30 seconds. This can undo a change made somewhere else.
-- CrossOver support has not been tried on a real CrossOver install.
 
 ## Test
 
