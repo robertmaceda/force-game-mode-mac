@@ -1,4 +1,4 @@
-// Force Game Mode: a menu bar app that forces macOS Game Mode on while a Sikarugir or CrossOver game is running.
+// Force Game Mode: a menu bar app that forces macOS Game Mode on while a Windows game is running through Wine.
 import AppKit
 import ServiceManagement
 
@@ -13,7 +13,7 @@ func runningWrappers() -> [String] {
     var buffer = [CChar](repeating: 0, count: 4096)
     for pid in pids.prefix(max(0, Int(bytes)) / MemoryLayout<pid_t>.size) where pid > 0 {
         guard proc_pidpath(pid, &buffer, UInt32(buffer.count)) > 0 else { continue }
-        if let name = wrapperName(String(cString: buffer)) {
+        if let name = wineApp(String(cString: buffer)) {
             names.insert(name)
         }
     }
@@ -150,7 +150,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             }
         }
         add(state, nil)
-        add(running.isEmpty ? "No Sikarugir or CrossOver game running" : "Running: " + running.joined(separator: ", "), nil)
+        add(running.isEmpty ? "No Windows game running" : "Running: " + running.joined(separator: ", "), nil)
         menu.addItem(.separator())
         add("Follow Games", #selector(chooseFollow), checked: choice == .follow)
         add("Turn On", #selector(chooseOn), checked: choice == .on)

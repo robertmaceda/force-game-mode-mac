@@ -1,18 +1,24 @@
 # Force Game Mode
 
-A menu bar app for macOS. It turns Game Mode on while a Sikarugir or CrossOver game is running, because macOS often doesn't do that for Windows games run through Wine.
+A menu bar app for macOS. It turns Game Mode on while a Windows game is running through Wine, because macOS often doesn't do that on its own.
 
 The controller icon is green when Game Mode is forced on. A short "Game Mode ON" notice appears when it switches.
 
 ## Supported apps
 
+Any wrapper or bottle that runs on Wine, in any folder. The app watches for `wineserver`, which Wine runs while a Windows program is open.
+
 | App | Status |
 |-----|--------|
-| Sikarugir | Tested with a Steam wrapper |
-| CrossOver | Should work, not tried on a real install |
-| Kegworks or Wineskin wrappers | Should work if laid out like Sikarugir's, not tried |
+| Sikarugir | Tested |
+| CrossOver | Not tried |
+| Kegworks | Not tried |
+| Wineskin | Not tried |
+| Whisky | Not tried |
+| Heroic (Windows games) | Not tried |
+| Homebrew or other Wine builds | Not tried |
 
-The app can be in any folder. Other launchers, such as Whisky or Heroic, are not detected.
+Native Mac games are left to macOS.
 
 ## Requirements
 
@@ -42,7 +48,7 @@ A manual choice goes back to Follow Games when your games quit.
 
 ## Limits
 
-- With Steam in a wrapper, Game Mode stays on as long as Steam is open.
+- Any Windows program counts, not only games. Game Mode stays on while Steam or another launcher is open in Wine.
 - While forcing a setting, the app sends it again every 30 seconds. This can undo a change made somewhere else.
 
 ## Test

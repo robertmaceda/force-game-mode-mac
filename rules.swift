@@ -18,17 +18,16 @@ func wantedPolicy(_ choice: Choice, isRunning: Bool) -> String {
     }
 }
 
-/// The app a game process belongs to, or nil if it is not part of a game.
-/// Matches the Wine engine inside the app, so the app can be in any folder.
-func wrapperName(_ path: String) -> String? {
-    // Sikarugir wrappers.
-    var end = path.range(of: ".app/Contents/SharedSupport/wine/")
-    // CrossOver: only wineserver, which runs while a Windows program does.
-    if end == nil && path.hasSuffix("/wineserver") {
-        end = path.range(of: ".app/Contents/SharedSupport/CrossOver/")
-    }
-    guard let found = end else { return nil }
-    return (String(path[..<found.lowerBound]) as NSString).lastPathComponent
+/// The launcher or wrapper a process runs Windows programs for, or nil.
+/// Every Wine setup runs `wineserver` while a Windows program is open, so that is all we match.
+func wineApp(_ path: String) -> String? {
+    let program = (path as NSString).lastPathComponent
+    guard program == "wineserver" || program == "wineserver64" else { return nil }
+    // Whisky and Heroic keep Wine outside their own app.
+    if path.contains("/com.isaacmarovitz.Whisky/") { return "Whisky" }
+    if path.contains("/heroic/") { return "Heroic" }
+    guard let app = path.range(of: ".app/") else { return "Wine" }
+    return (String(path[..<app.lowerBound]) as NSString).lastPathComponent
 }
 
 /// Whether to call gamepolicyctl now.
